@@ -178,22 +178,6 @@
         animation: none !important;
       }
     }
-
-    /* User-toggled reduced motion from Profile Settings */
-    body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
-    }
-    body.reduce-motion .word-anim, body.reduce-motion .card-enter {
-      opacity: 1 !important;
-      filter: none !important;
-      transform: none !important;
-    }
-    body.reduce-motion .marquee-track {
-      animation: none !important;
-    }
   </style>
 </head>
 <body class="font-sans text-zinc-100 antialiased selection:bg-lime selection:text-obsidian min-h-screen flex flex-col">
@@ -310,25 +294,13 @@
         <button
           id="orders-nav-btn"
           type="button"
-          class="hidden sm:flex items-center gap-1.5 rounded-xl border border-line bg-surface px-2.5 sm:px-3 py-2 text-xs font-semibold text-zinc-200 hover:border-lime/60 transition"
+          class="flex items-center gap-1.5 rounded-xl border border-line bg-surface px-2.5 sm:px-3 py-2 text-xs font-semibold text-zinc-200 hover:border-lime/60 transition"
           title="Order history"
         >
           <svg class="h-4 w-4 text-zinc-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
           </svg>
           <span class="hidden xl:inline">Orders</span>
-        </button>
-
-        <button
-          id="profile-nav-btn"
-          type="button"
-          class="flex items-center gap-1.5 rounded-xl border border-line bg-surface px-2.5 sm:px-3 py-2 text-xs font-semibold text-zinc-200 hover:border-lime/60 transition"
-          title="Profile & Settings"
-        >
-          <svg class="h-4 w-4 text-lime" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0z" />
-          </svg>
-          <span class="hidden xl:inline">Profile</span>
         </button>
 
         <button
@@ -385,8 +357,6 @@
     <!-- Quick Category Strip -->
     <div class="border-t border-line/60 bg-surface/40">
       <div class="mx-auto flex max-w-7xl items-center gap-4 overflow-x-auto no-scrollbar px-4 py-2 text-xs text-zinc-300 sm:px-6 lg:px-8">
-        <button type="button" onclick="quickFilter('Gaming')" class="shrink-0 hover:text-lime transition font-medium">🎮 Gaming Gear</button>
-        <button type="button" onclick="quickFilter('Anime')" class="shrink-0 hover:text-lime transition font-medium">⚔️ Anime Vault</button>
         <button type="button" onclick="quickFilter('Sneakers')" class="shrink-0 hover:text-lime transition font-medium">👟 Shoes &amp; Sneakers</button>
         <button type="button" onclick="quickFilter('Apparel')" class="shrink-0 hover:text-lime transition font-medium">🧥 Hoodies &amp; Apparel</button>
         <button type="button" onclick="quickFilter('Tech')" class="shrink-0 hover:text-lime transition font-medium">🎧 Audio &amp; Tech</button>
@@ -407,69 +377,69 @@
       <div class="lg:col-span-7 space-y-5">
         <div class="inline-flex items-center gap-2 rounded-full border border-line bg-surface/90 px-3.5 py-1.5 text-xs font-semibold text-lime">
           <span class="h-2 w-2 rounded-full bg-lime animate-pulse"></span>
-          40 Curated Drops &bull; 6 Categories &bull; 24h Dispatch
+          24 Curated Drops &bull; 24h Dispatch
         </div>
 
         <h1 id="hero-headline" class="font-display text-4xl sm:text-6xl font-bold tracking-tight leading-[1.04] text-white"></h1>
-  <!-- CURATED CATEGORY BENTO SHOWCASE -->
-  <section class="mx-auto w-full max-w-7xl px-4 pt-10 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 gap-4 md:grid-cols-12">
-      <button type="button" onclick="quickFilter('Gaming')"
-        class="group relative md:col-span-6 h-56 overflow-hidden rounded-3xl border border-line bg-card text-left transition hover:border-lime/60">
-        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1000&q=80" alt="Gaming Setup"
-          class="absolute inset-0 h-full w-full object-cover opacity-55 transition duration-500 group-hover:scale-105 group-hover:opacity-70" />
-        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/45 to-transparent"></div>
-        <div class="relative flex h-full flex-col justify-end p-6">
-          <span class="w-fit rounded-lg bg-lime px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-obsidian">8 Drops</span>
-          <h3 class="mt-2 font-display text-2xl font-bold text-white">Gaming Setup</h3>
-          <p class="text-xs text-zinc-300">RGB keyboards, ultralight mice, headsets &amp; pro desk gear</p>
-        </div>
-      </button>
 
-      <button type="button" onclick="quickFilter('Anime')"
-        class="group relative md:col-span-6 h-56 overflow-hidden rounded-3xl border border-line bg-card text-left transition hover:border-lime/60">
-        <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=1000&q=80" alt="Anime Vault"
-          class="absolute inset-0 h-full w-full object-cover opacity-55 transition duration-500 group-hover:scale-105 group-hover:opacity-70" />
-        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/45 to-transparent"></div>
-        <div class="relative flex h-full flex-col justify-end p-6">
-          <span class="w-fit rounded-lg bg-lime px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-obsidian">8 Drops</span>
-          <h3 class="mt-2 font-display text-2xl font-bold text-white">Anime Vault</h3>
-          <p class="text-xs text-zinc-300">Oversized hoodies, collector figures, katana replicas &amp; neon lamps</p>
-        </div>
-      </button>
+        <p class="max-w-xl text-sm sm:text-base text-zinc-400 leading-relaxed">
+          Heavyweight apparel, street silhouettes, matte desk tech, and daily accessories engineered for sharp contrast and fast dispatch across India.
+        </p>
 
-      <button type="button" onclick="quickFilter('Sneakers')"
-        class="group relative md:col-span-4 h-44 overflow-hidden rounded-3xl border border-line bg-card text-left transition hover:border-lime/60">
-        <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=80" alt="Sneaker Drop"
-          class="absolute inset-0 h-full w-full object-cover opacity-55 transition duration-500 group-hover:scale-105" />
-        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/45 to-transparent"></div>
-        <div class="relative flex h-full flex-col justify-end p-5">
-          <span class="text-[10px] font-bold uppercase tracking-wider text-lime">6 Drops</span>
-          <h3 class="font-display text-xl font-bold text-white">Sneaker Drop</h3>
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a
+            href="#catalog"
+            class="rounded-xl bg-lime px-6 py-3 text-sm font-bold text-obsidian hover:bg-[#e1ff70] active:scale-[0.98] transition"
+          >
+            Explore Catalog
+          </a>
+          <button
+            id="hero-featured-btn"
+            type="button"
+            class="rounded-xl border border-line bg-surface px-6 py-3 text-sm font-semibold text-white hover:border-lime/60 transition"
+          >
+            Quick View Featured
+          </button>
         </div>
-      </button>
 
-      <button type="button" onclick="quickFilter('Apparel')"
-        class="group relative md:col-span-4 h-44 overflow-hidden rounded-3xl border border-line bg-card text-left transition hover:border-lime/60">
-        <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80" alt="Streetwear"
-          class="absolute inset-0 h-full w-full object-cover opacity-55 transition duration-500 group-hover:scale-105" />
-        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/45 to-transparent"></div>
-        <div class="relative flex h-full flex-col justify-end p-5">
-          <span class="text-[10px] font-bold uppercase tracking-wider text-lime">6 Drops</span>
-          <h3 class="font-display text-xl font-bold text-white">Streetwear</h3>
+        <!-- Mini Trust Bar -->
+        <div class="flex flex-wrap gap-x-6 gap-y-2 pt-3 text-xs text-zinc-400">
+          <span>&#10003; Free shipping over ₹1,999</span>
+          <span>&#10003; 7-day easy returns</span>
+          <span>&#10003; UPI / Card / COD</span>
         </div>
-      </button>
+      </div>
 
-      <button type="button" onclick="quickFilter('Tech')"
-        class="group relative md:col-span-4 h-44 overflow-hidden rounded-3xl border border-line bg-card text-left transition hover:border-lime/60">
-        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80" alt="Audio & Tech"
-          class="absolute inset-0 h-full w-full object-cover opacity-55 transition duration-500 group-hover:scale-105" />
-        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/45 to-transparent"></div>
-        <div class="relative flex h-full flex-col justify-end p-5">
-          <span class="text-[10px] font-bold uppercase tracking-wider text-lime">6 Drops</span>
-          <h3 class="font-display text-xl font-bold text-white">Audio &amp; Tech</h3>
-        </div>
-      </button>
+      <!-- Featured Sneaker Card -->
+      <div class="lg:col-span-5">
+        <button
+          type="button"
+          onclick="openQuickView('snk-1')"
+          class="group block w-full text-left overflow-hidden rounded-3xl border border-line bg-card p-3 shadow-glass transition hover:border-lime/60"
+        >
+          <div class="relative overflow-hidden rounded-2xl">
+            <img
+              src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1000&q=80"
+              alt="Obsidian Runner V2"
+              onerror="this.src='https://placehold.co/800x600/16161c/d4ff3e?text=EREN+RUNNER+V2'"
+              class="h-72 sm:h-80 w-full object-cover transition duration-500 group-hover:scale-105"
+            />
+            <span class="absolute left-3 top-3 rounded-lg bg-obsidian/85 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-lime backdrop-blur">
+              Flagship Drop
+            </span>
+          </div>
+          <div class="mt-3 flex items-center justify-between px-2 pb-1">
+            <div>
+              <p class="text-[11px] uppercase tracking-wider text-lime font-semibold">Sneakers &bull; 21% OFF</p>
+              <p class="font-display text-base font-bold text-white">Obsidian Runner V2</p>
+            </div>
+            <div class="text-right">
+              <span class="block text-sm font-extrabold text-white">₹5,499</span>
+              <span class="block text-[11px] text-zinc-500 line-through">₹6,999</span>
+            </div>
+          </div>
+        </button>
+      </div>
     </div>
   </section>
 
@@ -688,117 +658,6 @@
       </button>
     </div>
     <div id="orders-list" class="flex-1 space-y-3 overflow-y-auto p-5"></div>
-  </aside>
-
-  <!-- PROFILE & SETTINGS DRAWER -->
-  <aside
-    id="profile-drawer"
-    class="fixed right-0 top-0 z-[128] flex h-full w-full max-w-lg translate-x-full flex-col border-l border-line bg-surface shadow-2xl transition-transform duration-300 ease-out"
-  >
-    <div class="flex items-center justify-between border-b border-line px-5 py-4">
-      <div class="flex items-center gap-3">
-        <div class="grid h-10 w-10 place-items-center rounded-2xl bg-lime font-display text-base font-bold text-obsidian" id="prof-avatar">E</div>
-        <div>
-          <h2 class="font-display text-lg font-bold text-white leading-tight" id="prof-header-name">EREN Member</h2>
-          <p class="text-xs text-zinc-400" id="prof-header-sub">Manage profile, addresses &amp; preferences</p>
-        </div>
-      </div>
-      <button id="close-profile" type="button" class="rounded-lg border border-line px-3 py-1 text-xs font-bold hover:border-lime transition">
-        Close
-      </button>
-    </div>
-
-    <!-- Tabs -->
-    <div class="grid grid-cols-4 gap-1 border-b border-line bg-obsidian/70 p-2 text-xs">
-      <button type="button" data-ptab="profile" class="prof-tab rounded-lg bg-lime py-2 font-bold text-obsidian transition">Profile</button>
-      <button type="button" data-ptab="addresses" class="prof-tab rounded-lg py-2 font-semibold text-zinc-300 hover:text-white transition">Addresses</button>
-      <button type="button" data-ptab="prefs" class="prof-tab rounded-lg py-2 font-semibold text-zinc-300 hover:text-white transition">Settings</button>
-      <button type="button" data-ptab="orders" class="prof-tab rounded-lg py-2 font-semibold text-zinc-300 hover:text-white transition">Orders</button>
-    </div>
-
-    <div class="flex-1 overflow-y-auto p-5 space-y-5">
-      <!-- Profile Tab -->
-      <form id="prof-form" class="prof-pane space-y-3" data-pane="profile">
-        <div>
-          <label class="text-xs font-medium text-zinc-400">Full Name</label>
-          <input id="prof-name" type="text" placeholder="Your full name"
-            class="mt-1 w-full rounded-xl border border-line bg-obsidian px-3.5 py-2.5 text-sm text-white focus:border-lime focus:outline-none" />
-        </div>
-        <div>
-          <label class="text-xs font-medium text-zinc-400">Email Address</label>
-          <input id="prof-email" type="email" placeholder="you@erenstore.in"
-            class="mt-1 w-full rounded-xl border border-line bg-obsidian px-3.5 py-2.5 text-sm text-white focus:border-lime focus:outline-none" />
-        </div>
-        <div>
-          <label class="text-xs font-medium text-zinc-400">Phone (10-digit Indian)</label>
-          <input id="prof-phone" type="tel" maxlength="10" inputmode="numeric" placeholder="9876543210"
-            class="mt-1 w-full rounded-xl border border-line bg-obsidian px-3.5 py-2.5 text-sm font-mono text-white focus:border-lime focus:outline-none" />
-        </div>
-        <button type="submit" class="w-full rounded-xl bg-lime py-2.5 text-sm font-bold text-obsidian hover:bg-[#e1ff70] transition">
-          Save Profile
-        </button>
-      </form>
-
-      <!-- Addresses Tab -->
-      <div class="prof-pane hidden space-y-4" data-pane="addresses">
-        <div id="saved-addresses-list" class="space-y-2.5"></div>
-        <form id="addr-form" class="rounded-2xl border border-line bg-obsidian/70 p-4 space-y-3">
-          <p class="text-xs font-bold uppercase tracking-wider text-lime">Add New Address</p>
-          <input id="addr-label" type="text" placeholder="Label (Home, Hostel, Office)" required
-            class="w-full rounded-xl border border-line bg-surface px-3 py-2 text-xs text-white focus:border-lime focus:outline-none" />
-          <input id="addr-street" type="text" placeholder="House / Street / Landmark" required
-            class="w-full rounded-xl border border-line bg-surface px-3 py-2 text-xs text-white focus:border-lime focus:outline-none" />
-          <div class="grid grid-cols-2 gap-2">
-            <input id="addr-city" type="text" placeholder="City" value="Dehradun" required
-              class="rounded-xl border border-line bg-surface px-3 py-2 text-xs text-white focus:border-lime focus:outline-none" />
-            <input id="addr-pin" type="text" maxlength="6" inputmode="numeric" placeholder="248001" value="248001" required
-              class="rounded-xl border border-line bg-surface px-3 py-2 text-xs font-mono text-white focus:border-lime focus:outline-none" />
-          </div>
-          <button type="submit" class="w-full rounded-xl bg-lime py-2 text-xs font-bold text-obsidian hover:bg-[#e1ff70]">
-            + Save Address
-          </button>
-        </form>
-      </div>
-
-      <!-- Preferences Tab -->
-      <div class="prof-pane hidden space-y-4" data-pane="prefs">
-        <div class="rounded-2xl border border-line bg-obsidian/70 p-4 space-y-2">
-          <label class="text-xs font-bold uppercase tracking-wider text-zinc-400">Default Payment Method</label>
-          <div class="grid grid-cols-3 gap-2 pt-1">
-            <button type="button" data-defpay="UPI" class="defpay-btn rounded-xl border border-line py-2 text-xs font-bold text-zinc-300">UPI</button>
-            <button type="button" data-defpay="Card" class="defpay-btn rounded-xl border border-line py-2 text-xs font-bold text-zinc-300">Card</button>
-            <button type="button" data-defpay="COD" class="defpay-btn rounded-xl border border-line py-2 text-xs font-bold text-zinc-300">COD</button>
-          </div>
-        </div>
-
-        <label class="flex items-center justify-between rounded-2xl border border-line bg-obsidian/70 p-4 cursor-pointer">
-          <div>
-            <p class="text-sm font-semibold text-white">Order SMS &amp; WhatsApp Alerts</p>
-            <p class="text-xs text-zinc-400">Receive dispatch and delivery updates</p>
-          </div>
-          <input id="pref-alerts" type="checkbox" class="h-4 w-4 accent-lime" />
-        </label>
-
-        <label class="flex items-center justify-between rounded-2xl border border-line bg-obsidian/70 p-4 cursor-pointer">
-          <div>
-            <p class="text-sm font-semibold text-white">Live Purchase Popups</p>
-            <p class="text-xs text-zinc-400">Show bottom-left activity notifications</p>
-          </div>
-          <input id="pref-popups" type="checkbox" class="h-4 w-4 accent-lime" />
-        </label>
-
-        <label class="flex items-center justify-between rounded-2xl border border-line bg-obsidian/70 p-4 cursor-pointer">
-          <div>
-            <p class="text-sm font-semibold text-white">Reduced Motion</p>
-            <p class="text-xs text-zinc-400">Minimize marquee, grid, and card animations</p>
-          </div>
-          <input id="pref-motion" type="checkbox" class="h-4 w-4 accent-lime" />
-        </label>
-      </div>
-
-      <!-- Embedded Orders Tab -->
-      <div class="prof-pane hidden space-y-3" data-pane="orders" id="prof-orders-list"></div>
-    </div>
   </aside>
 
   <!-- PINCODE MODAL -->
@@ -1073,18 +932,18 @@
     // =========================================================================
     const FREE_SHIPPING_MIN = 1999;
     const SHIPPING_FEE = 99;
-    const CATEGORIES = ["All", "Wishlist", "Apparel", "Sneakers", "Tech", "Accessories", "Gaming", "Anime"];
+    const COD_FEE = 49;
 
-    const TRENDING_SEARCHES = ["Shoes", "Gaming Mouse", "Anime Hoodie", "Katana", "Keyboard", "Earbuds", "Manga", "Backpack"];
+    const CATEGORIES = ["All", "Wishlist", "Apparel", "Sneakers", "Tech", "Accessories"];
 
-    // Synonym map so typing "shoes" or "joota" shows Sneakers, "anime/katana" shows Anime, "mouse/keyboard" shows Gaming, etc.
+    const TRENDING_SEARCHES = ["Shoes", "Hoodie", "Earbuds", "Powerbank", "Backpack", "Cargo", "Sneakers", "Keyboard"];
+
+    // Synonym map so typing "shoes" or "joota" shows Sneakers, "tshirt" or "kapde" shows Apparel, etc.
     const SYNONYM_MAP = {
       sneakers: ["shoe", "shoes", "joota", "jootey", "kicks", "sneaker", "sneakers", "runner", "runners", "trainer", "trainers", "footwear", "boot", "boots", "dunk", "slipon", "slip-on"],
       apparel: ["hoodie", "hoodies", "tshirt", "t-shirt", "tee", "tees", "shirt", "kapde", "clothes", "clothing", "cargo", "pants", "trouser", "jacket", "windbreaker", "crew", "wear", "apparel"],
-      tech: ["earbuds", "earbud", "headphone", "headphones", "audio", "buds", "charger", "gan", "powerbank", "power", "battery", "cable", "usb", "wire", "tech", "gadget", "gadgets"],
+      tech: ["earbuds", "earbud", "headphone", "headphones", "audio", "buds", "charger", "gan", "powerbank", "power", "battery", "keyboard", "mechanical", "deck", "cable", "usb", "wire", "light", "lightbar", "lamp", "tech", "gadget", "gadgets"],
       accessories: ["bag", "bags", "backpack", "sling", "wallet", "purse", "cap", "hat", "socks", "sock", "shades", "sunglasses", "glasses", "mat", "desk", "accessory", "accessories", "edc"],
-      gaming: ["gaming", "game", "gamer", "rgb", "mechanical", "keyboard", "mouse", "headset", "controller", "gamepad", "lightbar", "mic", "microphone", "boom", "sleeves", "thumb", "esports", "valorant", "fps"],
-      anime: ["anime", "manga", "otaku", "weeb", "figure", "figurine", "katana", "sword", "replica", "neon", "lamp", "poster", "canvas", "keycap", "keycaps", "naruto", "eren", "aot", "gojo", "japan", "cosplay"],
     };
 
     const COUPONS = {
@@ -1124,26 +983,6 @@
       { id: "acc-4", brand: "EREN STUDIO", name: "Lime Crew Socks (3pk)", category: "Accessories", price: 699, mrp: 999, rating: 4.8, reviewsCount: 389, badge: "Bundle", deliveryDays: 1, claimed: 70, colors: ["#09090b", "#d4ff3e"], sizes: ["M", "L"], tags: ["socks", "sock", "pack", "shoes", "accessory"], image: "https://images.unsplash.com/photo-1586350977771-b3b0abd50c82?auto=format&fit=crop&w=800&q=80", description: "Combed athletic crew socks featuring cushioned heel support and volt stripe.", specs: { Pack: "3 Pairs", Fabric: "Combed Cotton", Support: "Arch Rib" } },
       { id: "acc-5", brand: "EREN STUDIO", name: "Polarized Shield Shades", category: "Accessories", price: 1599, mrp: 2199, rating: 4.7, reviewsCount: 147, badge: "Drop", deliveryDays: 2, claimed: 66, colors: ["#09090b"], sizes: ["One Size"], tags: ["shades", "sunglasses", "glasses", "eyewear", "uv", "accessory"], image: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=800&q=80", description: "UV400 dark polarized wrap lenses mounted inside a lightweight matte acetate frame.", specs: { Lens: "UV400 Polarized", Frame: "Matte Acetate", Case: "Hard Shell" } },
       { id: "acc-6", brand: "EREN DESK", name: "Wool Desk Mat XL", category: "Accessories", price: 1499, mrp: 1999, rating: 4.9, reviewsCount: 263, badge: "Setup", deliveryDays: 2, claimed: 75, colors: ["#27272a", "#09090b"], sizes: ["90x40cm"], tags: ["mat", "desk", "mousepad", "setup", "wool", "accessory"], image: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=800&q=80", description: "Merino-blend felt desk pad with anti-slip backing and precision stitched borders.", specs: { Size: "90 × 40 cm", Top: "Merino Felt", Base: "Anti-Slip" } },
-
-      // GAMING (8)
-      { id: "gam-1", brand: "EREN ESPORTS", name: "Apex 75% RGB Mechanical Keyboard", category: "Gaming", price: 5999, mrp: 7999, rating: 4.9, reviewsCount: 418, badge: "Pro Gear", deliveryDays: 1, claimed: 87, colors: ["#09090b", "#d4ff3e"], sizes: ["One Size"], tags: ["gaming", "keyboard", "rgb", "mechanical", "esports", "switch"], image: "https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=800&q=80", description: "Hot-swappable 75% gasket mechanical keyboard with per-key RGB and low-latency 2.4GHz wireless.", specs: { Polling: "1000Hz", Switches: "Lubed Linear", RGB: "Per-Key" } },
-      { id: "gam-2", brand: "EREN ESPORTS", name: "ViperAir 52g Wireless Mouse", category: "Gaming", price: 3799, mrp: 4999, rating: 4.8, reviewsCount: 312, badge: "Ultralight", deliveryDays: 1, claimed: 90, colors: ["#09090b", "#f4f4f5"], sizes: ["One Size"], tags: ["gaming", "mouse", "wireless", "ultralight", "fps", "valorant"], image: "https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=800&q=80", description: "52-gram symmetrical esports mouse featuring PAW3395 26K DPI sensor and PTFE skates.", specs: { Weight: "52g", Sensor: "26,000 DPI", Battery: "75 Hours" } },
-      { id: "gam-3", brand: "EREN ESPORTS", name: "Stealth Control XXL Desk Mat", category: "Gaming", price: 1299, mrp: 1799, rating: 4.7, reviewsCount: 254, badge: "Setup", deliveryDays: 1, claimed: 68, colors: ["#09090b", "#d4ff3e"], sizes: ["90x40cm", "120x60cm"], tags: ["gaming", "desk", "mat", "mousepad", "xxl", "setup"], image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80", description: "Micro-woven speed-control surface with waterproof coating and stitched low-profile edges.", specs: { Thickness: "4mm", Base: "Natural Rubber", Edge: "Stitched" } },
-      { id: "gam-4", brand: "EREN AUDIO", name: "Pulse 7.1 Pro Gaming Headset", category: "Gaming", price: 4499, mrp: 5999, rating: 4.8, reviewsCount: 289, badge: "Bestseller", deliveryDays: 1, claimed: 79, colors: ["#09090b", "#d4ff3e"], sizes: ["One Size"], tags: ["gaming", "headset", "headphones", "audio", "mic", "7.1"], image: "https://images.unsplash.com/photo-1599669454699-248893623440?auto=format&fit=crop&w=800&q=80", description: "50mm titanium drivers with spatial 7.1 audio and detachable broadcast boom mic.", specs: { Drivers: "50mm", Mic: "Noise-Canceling", Pads: "Cooling Gel" } },
-      { id: "gam-5", brand: "EREN ESPORTS", name: "Chronos Hall-Effect Controller", category: "Gaming", price: 3299, mrp: 4299, rating: 4.7, reviewsCount: 163, badge: "Zero Drift", deliveryDays: 2, claimed: 61, colors: ["#18181b", "#f4f4f5"], sizes: ["One Size"], tags: ["gaming", "controller", "gamepad", "joystick", "pc", "console"], image: "https://images.unsplash.com/photo-1600080972464-8e5f35f63d08?auto=format&fit=crop&w=800&q=80", description: "Tri-mode wireless gamepad with Hall-effect magnetic sticks and 2 programmable back paddles.", specs: { Sticks: "Hall-Effect", Mode: "2.4G / BT / Wired", Triggers: "Linear" } },
-      { id: "gam-6", brand: "EREN DESK", name: "Halo RGB Monitor Lightbar", category: "Gaming", price: 2999, mrp: 3999, rating: 4.8, reviewsCount: 141, badge: "RGB", deliveryDays: 2, claimed: 58, colors: ["#09090b"], sizes: ["One Size"], tags: ["gaming", "lightbar", "monitor", "rgb", "lamp", "desk"], image: "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=800&q=80", description: "Dual-zone asymmetric screen bar with rear ambient RGB backlight and wireless puck.", specs: { CRI: "95+", Backlight: "RGB Sync", Mount: "Curved Fit" } },
-      { id: "gam-7", brand: "EREN STREAM", name: "Studio USB Mic & Boom Kit", category: "Gaming", price: 4799, mrp: 6299, rating: 4.9, reviewsCount: 192, badge: "Creator", deliveryDays: 2, claimed: 73, colors: ["#09090b"], sizes: ["One Size"], tags: ["gaming", "mic", "microphone", "boom", "stream", "streaming"], image: "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=800&q=80", description: "Cardioid condenser microphone bundled with heavy-duty scissor arm, shock mount, and pop filter.", specs: { Pattern: "Cardioid", Sample: "24-bit/96kHz", Kit: "Full Arm" } },
-      { id: "gam-8", brand: "EREN ESPORTS", name: "Aero Carbon Thumb Sleeves", category: "Gaming", price: 499, mrp: 799, rating: 4.6, reviewsCount: 384, badge: "Value", deliveryDays: 1, claimed: 84, colors: ["#09090b", "#d4ff3e"], sizes: ["2 Pair", "4 Pair"], tags: ["gaming", "thumb", "sleeves", "mobile", "bgmi", "codm"], image: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80", description: "Silver-fiber breathable mobile gaming sleeves eliminating sweat and touch friction.", specs: { Fiber: "24-Needle Silver", Sweat: "Anti-Slip", Pack: "Sealed Tin" } },
-
-      // ANIME (8)
-      { id: "anm-1", brand: "EREN ANIME", name: "Titan Wings Oversized Hoodie", category: "Anime", price: 2799, mrp: 3999, rating: 4.9, reviewsCount: 476, badge: "Drop", deliveryDays: 1, claimed: 92, colors: ["#09090b", "#27272a"], sizes: ["S", "M", "L", "XL"], tags: ["anime", "hoodie", "streetwear", "aot", "eren", "oversized"], image: "https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=800&q=80", description: "460 GSM heavyweight fleece featuring distressed back artwork and puff-print kanji sleeve.", specs: { Fabric: "460 GSM Fleece", Print: "High-Density Puff", Fit: "Boxy" } },
-      { id: "anm-2", brand: "EREN ANIME", name: "Shadow Blade Collector Figure", category: "Anime", price: 3499, mrp: 4999, rating: 4.8, reviewsCount: 231, badge: "Collector", deliveryDays: 2, claimed: 78, colors: ["#18181b"], sizes: ["24cm"], tags: ["anime", "figure", "figurine", "collectible", "statue", "otaku"], image: "https://images.unsplash.com/photo-1608889476561-6242cfdbf622?auto=format&fit=crop&w=800&q=80", description: "Hand-painted 1/7 scale PVC action figure with translucent energy base and window box.", specs: { Height: "24 cm", Material: "ABS / PVC", Scale: "1/7" } },
-      { id: "anm-3", brand: "EREN ANIME", name: "Crimson Katana Display Replica", category: "Anime", price: 4299, mrp: 5999, rating: 4.9, reviewsCount: 184, badge: "Limited", deliveryDays: 3, claimed: 81, colors: ["#09090b", "#ef4444"], sizes: ["104cm"], tags: ["anime", "katana", "sword", "replica", "decor", "cosplay"], image: "https://images.unsplash.com/photo-1563089145-599997674d42?auto=format&fit=crop&w=800&q=80", description: "Unsharpened collector carbon-steel katana replica with matte scabbard and wooden stand.", specs: { Length: "104 cm", Blade: "Blunt Display", Stand: "Included" } },
-      { id: "anm-4", brand: "EREN ANIME", name: "Tokyo Kanji LED Neon Wall Lamp", category: "Anime", price: 2299, mrp: 3199, rating: 4.8, reviewsCount: 295, badge: "Room Setup", deliveryDays: 2, claimed: 74, colors: ["#d4ff3e", "#ef4444"], sizes: ["40cm"], tags: ["anime", "neon", "lamp", "light", "wall", "room", "setup"], image: "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=800&q=80", description: "USB-powered flexible silicone LED neon sign mounted on crystal-clear acrylic backing.", specs: { Power: "5V USB Dimmer", Mount: "Chain + Screws", Life: "50,000 hrs" } },
-      { id: "anm-5", brand: "EREN ANIME", name: "Shonen Arc Manga Box Set (Vol 1–5)", category: "Anime", price: 2499, mrp: 3499, rating: 4.9, reviewsCount: 367, badge: "Bestseller", deliveryDays: 2, claimed: 85, colors: ["#f4f4f5"], sizes: ["Box Set"], tags: ["anime", "manga", "book", "books", "box", "set", "comic"], image: "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=800&q=80", description: "Collector slipcase featuring volumes 1–5 plus a fold-out glossy double-sided wall poster.", specs: { Volumes: "1 to 5", Binding: "Paperback", Bonus: "Mini Poster" } },
-      { id: "anm-6", brand: "EREN ANIME", name: "Cyber Ronin Graphic Tee", category: "Anime", price: 1299, mrp: 1799, rating: 4.7, reviewsCount: 243, badge: "New", deliveryDays: 1, claimed: 67, colors: ["#09090b", "#f4f4f5"], sizes: ["S", "M", "L", "XL"], tags: ["anime", "tee", "tshirt", "t-shirt", "shirt", "graphic"], image: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=800&q=80", description: "Heavy 250 GSM washed-black streetwear tee with acid-lime mecha illustration.", specs: { Fabric: "250 GSM Cotton", Wash: "Vintage Acid", Fit: "Oversized" } },
-      { id: "anm-7", brand: "EREN ANIME", name: "Mecha Kanji PBT Keycap Set", category: "Anime", price: 2199, mrp: 2999, rating: 4.8, reviewsCount: 158, badge: "Custom", deliveryDays: 2, claimed: 71, colors: ["#09090b", "#d4ff3e"], sizes: ["128 Keys"], tags: ["anime", "keycap", "keycaps", "keyboard", "pbt", "custom"], image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=800&q=80", description: "Dye-sublimated thick PBT keycap set with Japanese sub-legends fitting Cherry MX switches.", specs: { Material: "Thick PBT", Profile: "Cherry", Keys: "128 Full Set" } },
-      { id: "anm-8", brand: "EREN ANIME", name: "Neo-Tokyo Canvas Poster Pack", category: "Anime", price: 999, mrp: 1499, rating: 4.7, reviewsCount: 312, badge: "Pack of 4", deliveryDays: 1, claimed: 69, colors: ["#18181b"], sizes: ["A3 Set"], tags: ["anime", "poster", "canvas", "wall", "art", "pack"], image: "https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=800&q=80", description: "Set of 4 fade-resistant matte archival canvas prints curated for dark desk setups.", specs: { Count: "4 Prints", Size: "A3 (11.7×16.5 in)", Finish: "Matte Canvas" } },
     ];
 
     // =========================================================================
@@ -1180,17 +1019,6 @@
     let recentSearches = loadLS("eren_searches_v1", []);
     let orderHistory = loadLS("eren_orders_v1", []);
     let deliveryPincode = localStorage.getItem("eren_pincode_v1") || "248001";
-    let userProfile = loadLS("eren_profile_v1", { name: "EREN Member", email: "", phone: "" });
-    let savedAddresses = loadLS("eren_addresses_v1", [
-      { id: "addr-1", label: "Home", street: "Rajpur Road, Near Clock Tower", city: "Dehradun", pincode: "248001", isDefault: true }
-    ]);
-    let userPrefs = loadLS("eren_prefs_v1", {
-      defaultPayment: "UPI",
-      orderAlerts: true,
-      livePopups: true,
-      reducedMotion: false,
-    });
-    paymentMethod = userPrefs.defaultPayment || "UPI";
 
     // Helpers
     const fmt = (n) => "₹" + Math.round(Number(n) || 0).toLocaleString("en-IN");
@@ -2076,7 +1904,6 @@
       let i = 0;
 
       const trigger = () => {
-        if (!userPrefs.livePopups) return;
         const [name, city] = buyers[i % buyers.length];
         const prod = products[(i * 3) % products.length];
         i++;
@@ -2096,404 +1923,14 @@
     }
 
     // =========================================================================
-    // PROFILE & SETTINGS DRAWER LOGIC
-    // =========================================================================
-    function applyUserPrefs() {
-      document.body.classList.toggle("reduce-motion", Boolean(userPrefs.reducedMotion));
-      const pName = (userProfile.name || "EREN Member").trim();
-      document.getElementById("prof-avatar").textContent = (pName[0] || "E").toUpperCase();
-      document.getElementById("prof-header-name").textContent = pName;
-      document.getElementById("prof-name").value = userProfile.name || "";
-      document.getElementById("prof-email").value = userProfile.email || "";
-      document.getElementById("prof-phone").value = userProfile.phone || "";
-      document.getElementById("pref-alerts").checked = Boolean(userPrefs.orderAlerts);
-      document.getElementById("pref-popups").checked = Boolean(userPrefs.livePopups);
-      document.getElementById("pref-motion").checked = Boolean(userPrefs.reducedMotion);
-
-      document.querySelectorAll(".defpay-btn").forEach((b) => {
-        const active = b.dataset.defpay === userPrefs.defaultPayment;
-        b.className = `defpay-btn rounded-xl border py-2 text-xs font-bold transition ${
-          active ? "border-lime bg-lime/15 text-lime" : "border-line bg-surface text-zinc-300"
-        }`;
-      });
-    }
-
-    function renderSavedAddresses() {
-      const wrap = document.getElementById("saved-addresses-list");
-      if (!savedAddresses.length) {
-        wrap.innerHTML = `<p class="text-xs text-zinc-500 text-center py-4">No saved addresses yet.</p>`;
-        return;
-      }
-      wrap.innerHTML = savedAddresses.map((a) => `
-        <div class="rounded-2xl border ${a.isDefault ? "border-lime/60 bg-lime/5" : "border-line bg-obsidian/70"} p-3.5 text-xs space-y-1">
-          <div class="flex items-center justify-between">
-            <span class="font-bold text-white">${a.label} ${a.isDefault ? '<span class="ml-1 rounded bg-lime px-1.5 py-0.5 text-[9px] text-obsidian uppercase">Default</span>' : ""}</span>
-            <div class="flex gap-2">
-              ${!a.isDefault ? `<button type="button" onclick="setDefaultAddress('${a.id}')" class="text-lime hover:underline">Set Default</button>` : ""}
-              <button type="button" onclick="deleteAddress('${a.id}')" class="text-rose-400 hover:underline">Delete</button>
-            </div>
-          </div>
-          <p class="text-zinc-300">${a.street}</p>
-          <p class="text-zinc-400 font-mono">${a.city} — ${a.pincode}</p>
-        </div>
-      `).join("");
-    }
-
-    window.setDefaultAddress = (id) => {
-      savedAddresses = savedAddresses.map((a) => ({ ...a, isDefault: a.id === id }));
-      const def = savedAddresses.find((a) => a.isDefault);
-      if (def) {
-        deliveryPincode = def.pincode;
-        localStorage.setItem("eren_pincode_v1", def.pincode);
-        document.getElementById("nav-pincode-label").textContent = `${def.city} ${def.pincode}`;
-      }
-      localStorage.setItem("eren_addresses_v1", JSON.stringify(savedAddresses));
-      renderSavedAddresses();
-      showToast("Default address updated");
-    };
-
-    window.deleteAddress = (id) => {
-      savedAddresses = savedAddresses.filter((a) => a.id !== id);
-      localStorage.setItem("eren_addresses_v1", JSON.stringify(savedAddresses));
-      renderSavedAddresses();
-    };
-
-    function renderProfileOrders() {
-      const wrap = document.getElementById("prof-orders-list");
-      if (!orderHistory.length) {
-        wrap.innerHTML = `<div class="py-10 text-center text-sm text-zinc-500">No orders placed yet.</div>`;
-        return;
-      }
-      wrap.innerHTML = orderHistory.map((o) => `
-        <div class="rounded-2xl border border-line bg-obsidian/80 p-3.5 space-y-1.5 text-xs">
-          <div class="flex items-center justify-between">
-            <span class="font-mono font-bold text-lime">${o.id}</span>
-            <span class="text-emerald-400 font-semibold">${o.isDemo ? "Demo" : "Confirmed"}</span>
-          </div>
-          <p class="text-zinc-400">${o.date} &bull; ${o.paymentMethod}</p>
-          <p class="text-zinc-200 line-clamp-2">${o.items.map((i) => `${i.name} (×${i.qty})`).join(", ")}</p>
-          <p class="font-bold text-white">Total: ${fmt(o.total)}</p>
-        </div>
-      `).join("");
-    }
-
-    function openProfileDrawer(tab = "profile") {
-      applyUserPrefs();
-      renderSavedAddresses();
-      renderProfileOrders();
-      switchProfileTab(tab);
-      document.getElementById("drawer-backdrop").classList.remove("hidden");
-      document.getElementById("profile-drawer").classList.remove("translate-x-full");
-    }
-
-    function switchProfileTab(tab) {
-      document.querySelectorAll(".prof-tab").forEach((b) => {
-        const active = b.dataset.ptab === tab;
-        b.className = `prof-tab rounded-lg py-2 transition ${active ? "bg-lime font-bold text-obsidian" : "font-semibold text-zinc-300 hover:text-white"}`;
-      });
-      document.querySelectorAll(".prof-pane").forEach((p) => {
-        p.classList.toggle("hidden", p.dataset.pane !== tab);
-      });
-    }
-
-    document.querySelectorAll(".prof-tab").forEach((b) => {
-      b.onclick = () => switchProfileTab(b.dataset.ptab);
-    });
-    document.getElementById("profile-nav-btn").onclick = () => openProfileDrawer("profile");
-    document.getElementById("close-profile").onclick = () => {
-      document.getElementById("profile-drawer").classList.add("translate-x-full");
-      document.getElementById("drawer-backdrop").classList.add("hidden");
-    };
-
-    document.getElementById("prof-form").onsubmit = (e) => {
-      e.preventDefault();
-      userProfile = {
-        name: document.getElementById("prof-name").value.trim() || "EREN Member",
-        email: document.getElementById("prof-email").value.trim(),
-        phone: document.getElementById("prof-phone").value.replace(/\D/g, "").slice(0, 10),
-      };
-      localStorage.setItem("eren_profile_v1", JSON.stringify(userProfile));
-      applyUserPrefs();
-      showToast("Profile saved");
-    };
-
-    document.getElementById("addr-form").onsubmit = (e) => {
-      e.preventDefault();
-      const pin = document.getElementById("addr-pin").value.replace(/\D/g, "").slice(0, 6);
-      if (pin.length !== 6) {
-        showToast("Enter a valid 6-digit pincode");
-        return;
-      }
-      savedAddresses.push({
-        id: "addr-" + Date.now(),
-        label: document.getElementById("addr-label").value.trim(),
-        street: document.getElementById("addr-street").value.trim(),
-        city: document.getElementById("addr-city").value.trim(),
-        pincode: pin,
-        isDefault: savedAddresses.length === 0,
-      });
-      localStorage.setItem("eren_addresses_v1", JSON.stringify(savedAddresses));
-      e.target.reset();
-      document.getElementById("addr-city").value = "Dehradun";
-      document.getElementById("addr-pin").value = "248001";
-      renderSavedAddresses();
-      showToast("Address saved");
-    };
-
-    document.querySelectorAll(".defpay-btn").forEach((b) => {
-      b.onclick = () => {
-        userPrefs.defaultPayment = b.dataset.defpay;
-        paymentMethod = b.dataset.defpay;
-        localStorage.setItem("eren_prefs_v1", JSON.stringify(userPrefs));
-        applyUserPrefs();
-        showToast(`Default payment set to ${paymentMethod}`);
-      };
-    });
-    document.getElementById("pref-alerts").onchange = (e) => {
-      userPrefs.orderAlerts = e.target.checked;
-      localStorage.setItem("eren_prefs_v1", JSON.stringify(userPrefs));
-    };
-    document.getElementById("pref-popups").onchange = (e) => {
-      userPrefs.livePopups = e.target.checked;
-      localStorage.setItem("eren_prefs_v1", JSON.stringify(userPrefs));
-      if (!e.target.checked) document.getElementById("live-popup").classList.add("hidden");
-    };
-    document.getElementById("pref-motion").onchange = (e) => {
-      userPrefs.reducedMotion = e.target.checked;
-      localStorage.setItem("eren_prefs_v1", JSON.stringify(userPrefs));
-      applyUserPrefs();
-    };
-
-    // =========================================================================
     // GLOBAL LISTENERS & INIT
     // =========================================================================
-    function initTopAnimations() {
-      const mqTrack = document.getElementById("marquee-track");
-      if (mqTrack) {
-        const items = [
-          "Free shipping on orders ₹1,999+",
-          "7-day easy returns",
-          "Use EREN10 for 10% off",
-          "WELCOME200: ₹200 off (min ₹1,999)",
-          "COD available (+₹49)",
-          "24h express dispatch",
-        ];
-        const html = items.map((t) => `<span class="mx-6 inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-obsidian"></span>${t}</span>`).join("");
-        mqTrack.innerHTML = html + html;
-      }
-
-      const heroEl = document.getElementById("hero-headline");
-      if (heroEl) {
-        const words = ["Precision", "gear", "built", "for", "dark", "mode."];
-        heroEl.innerHTML = words
-          .map((w, i) => `<span class="word-anim mr-3 ${i === 4 || i === 5 ? "text-lime" : ""}" style="animation-delay:${i * 90}ms">${w}</span>`)
-          .join("");
-      }
-
-      const bar = document.getElementById("scroll-progress");
-      if (bar) {
-        const updateBar = () => {
-          const doc = document.documentElement;
-          const max = doc.scrollHeight - window.innerHeight;
-          bar.style.width = max > 0 ? `${Math.min(100, (window.scrollY / max) * 100)}%` : "0%";
-        };
-        window.addEventListener("scroll", updateBar, { passive: true });
-        updateBar();
-      }
-    }
-
-    function flyToCart(sourceEl) {
-      if (!sourceEl || document.body.classList.contains("reduce-motion") || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      const cartBtn = document.getElementById("cart-btn");
-      if (!cartBtn) return;
-      const s = sourceEl.getBoundingClientRect();
-      const c = cartBtn.getBoundingClientRect();
-      const dot = document.createElement("span");
-      dot.className = "fly-dot";
-      dot.style.left = `${s.left + s.width / 2 - 7}px`;
-      dot.style.top = `${s.top + s.height / 2 - 7}px`;
-      document.body.appendChild(dot);
-      requestAnimationFrame(() => {
-        dot.style.transform = `translate(${c.left + c.width / 2 - (s.left + s.width / 2)}px, ${c.top + c.height / 2 - (s.top + s.height / 2)}px) scale(0.45)`;
-        dot.style.opacity = "0.2";
-      });
-      setTimeout(() => dot.remove(), 650);
-    }
-
-    function saveCart() {
-      localStorage.setItem("eren_cart_v2", JSON.stringify(cart));
-      renderCart();
-    }
-
-    function calculateBill(items, method = paymentMethod) {
-      const subtotal = items.reduce((s, i) => s + Number(i.price || 0) * Number(i.qty || 1), 0);
-      let discount = 0;
-      if (appliedCoupon && COUPONS[appliedCoupon]) {
-        const c = COUPONS[appliedCoupon];
-        if (subtotal >= (c.min || 0)) {
-          discount = c.type === "pct" ? Math.round(subtotal * c.value) : c.value;
-        }
-      }
-      const afterDiscount = Math.max(0, subtotal - discount);
-      const gst = Math.round(afterDiscount * 0.18);
-      const shipping = subtotal === 0 || subtotal >= FREE_SHIPPING_MIN ? 0 : SHIPPING_FEE;
-      const codFee = subtotal > 0 && method === "COD" ? 49 : 0;
-      return { subtotal, discount, gst, shipping, codFee, total: afterDiscount + gst + shipping + codFee };
-    }
-
-    function renderBillRows(bill) {
-      return `
-        <div class="flex justify-between"><span>Subtotal</span><span class="font-mono">${fmt(bill.subtotal)}</span></div>
-        ${bill.discount > 0 ? `<div class="flex justify-between text-lime"><span>Discount (${appliedCoupon})</span><span class="font-mono">−${fmt(bill.discount)}</span></div>` : ""}
-        <div class="flex justify-between"><span>GST (18%)</span><span class="font-mono">${fmt(bill.gst)}</span></div>
-        <div class="flex justify-between"><span>Shipping</span><span class="font-mono">${bill.shipping === 0 ? "FREE" : fmt(bill.shipping)}</span></div>
-        ${bill.codFee > 0 ? `<div class="flex justify-between"><span>COD Fee</span><span class="font-mono">${fmt(bill.codFee)}</span></div>` : ""}
-        <div class="flex justify-between border-t border-line pt-1.5 text-sm font-extrabold text-white"><span>Total</span><span class="font-mono text-lime">${fmt(bill.total)}</span></div>
-      `;
-    }
-
-    function renderCart() {
-      const count = cart.reduce((s, i) => s + Number(i.qty || 1), 0);
-      const badge = document.getElementById("cart-count");
-      if (badge) badge.textContent = count;
-
-      const subtotal = cart.reduce((s, i) => s + Number(i.price || 0) * Number(i.qty || 1), 0);
-      const rem = Math.max(0, FREE_SHIPPING_MIN - subtotal);
-      const barText = document.getElementById("shipping-bar-text");
-      const barFill = document.getElementById("shipping-progress");
-      if (barText) barText.textContent = rem === 0 ? "You unlocked FREE shipping!" : `Add ${fmt(rem)} more for free shipping`;
-      if (barFill) barFill.style.width = `${Math.min(100, (subtotal / FREE_SHIPPING_MIN) * 100)}%`;
-
-      const listEl = document.getElementById("cart-items");
-      if (listEl) {
-        if (!cart.length) {
-          listEl.innerHTML = `<div class="py-16 text-center text-sm text-zinc-500">Your cart is empty. Add a drop to begin.</div>`;
-        } else {
-          listEl.innerHTML = cart
-            .map(
-              (item, idx) => `
-              <div class="flex gap-3 rounded-2xl border border-line bg-obsidian/80 p-3">
-                <img src="${item.image}" alt="${item.name}" class="h-16 w-16 rounded-xl object-cover border border-line shrink-0" />
-                <div class="flex-1 min-w-0">
-                  <div class="flex items-start justify-between gap-2">
-                    <p class="truncate text-sm font-bold text-white">${item.name}</p>
-                    <button type="button" onclick="removeCartItem(${idx})" class="text-xs text-zinc-500 hover:text-rose-400">✕</button>
-                  </div>
-                  <p class="text-[11px] text-zinc-400">Size: ${item.size}</p>
-                  <div class="mt-2 flex items-center justify-between">
-                    <div class="inline-flex items-center rounded-lg border border-line bg-surface">
-                      <button type="button" onclick="updateCartQty(${idx}, -1)" class="px-2 py-0.5 text-xs font-bold hover:text-lime">−</button>
-                      <span class="px-2 text-xs font-mono font-bold">${item.qty}</span>
-                      <button type="button" onclick="updateCartQty(${idx}, 1)" class="px-2 py-0.5 text-xs font-bold hover:text-lime">+</button>
-                    </div>
-                    <span class="font-mono text-xs font-bold text-white">${fmt(item.price * item.qty)}</span>
-                  </div>
-                </div>
-              </div>
-            `
-            )
-            .join("");
-        }
-      }
-
-      const billEl = document.getElementById("cart-bill");
-      if (billEl) billEl.innerHTML = renderBillRows(calculateBill(cart, paymentMethod));
-    }
-
-    function openCart() {
-      renderCart();
-      document.getElementById("drawer-backdrop").classList.remove("hidden");
-      document.getElementById("cart-drawer").classList.remove("translate-x-full");
-    }
-
-    function closeCart() {
-      document.getElementById("cart-drawer").classList.add("translate-x-full");
-      if (
-        document.getElementById("checkout-drawer").classList.contains("translate-x-full") &&
-        document.getElementById("orders-drawer").classList.contains("translate-x-full") &&
-        document.getElementById("profile-drawer").classList.contains("translate-x-full")
-      ) {
-        document.getElementById("drawer-backdrop").classList.add("hidden");
-      }
-    }
-
-    window.addToCart = (id, size = null, qty = 1, sourceEl = null) => {
-      const p = products.find((x) => getPid(x) === id);
-      if (!p) return;
-      const chosenSize = size || getPSizes(p)[0];
-      const existing = cart.find((c) => c.id === id && c.size === chosenSize);
-      if (existing) existing.qty += qty;
-      else cart.push({ id, name: p.name, price: Number(p.price) || 0, size: chosenSize, qty, image: getPImg(p) });
-      saveCart();
-      flyToCart(sourceEl);
-      const badge = document.getElementById("cart-count");
-      if (badge) {
-        badge.classList.remove("cart-bump");
-        void badge.offsetWidth;
-        badge.classList.add("cart-bump");
-      }
-      showToast(`${p.name} added to cart`);
-    };
-
-    window.updateCartQty = (idx, delta) => {
-      if (!cart[idx]) return;
-      cart[idx].qty += delta;
-      if (cart[idx].qty <= 0) cart.splice(idx, 1);
-      saveCart();
-    };
-
-    window.removeCartItem = (idx) => {
-      cart.splice(idx, 1);
-      saveCart();
-    };
-
-    window.toggleWishlist = (id) => {
-      if (wishlist.includes(id)) {
-        wishlist = wishlist.filter((x) => x !== id);
-        showToast("Removed from wishlist");
-      } else {
-        wishlist.push(id);
-        showToast("Saved to wishlist");
-      }
-      localStorage.setItem("eren_wish_v2", JSON.stringify(wishlist));
-      renderCategories();
-      renderProducts();
-    };
-
-    document.getElementById("apply-coupon").onclick = () => {
-      const code = document.getElementById("coupon-input").value.trim().toUpperCase();
-      const msgEl = document.getElementById("coupon-msg");
-      const subtotal = cart.reduce((s, i) => s + Number(i.price || 0) * Number(i.qty || 1), 0);
-      if (!code) {
-        appliedCoupon = null;
-        msgEl.textContent = "";
-        renderCart();
-        return;
-      }
-      const c = COUPONS[code];
-      if (!c) {
-        appliedCoupon = null;
-        msgEl.className = "text-xs text-rose-400 min-h-[16px]";
-        msgEl.textContent = "Invalid coupon code. Try EREN10 or WELCOME200.";
-      } else if (subtotal < (c.min || 0)) {
-        appliedCoupon = null;
-        msgEl.className = "text-xs text-amber-400 min-h-[16px]";
-        msgEl.textContent = `Minimum order ${fmt(c.min)} required for ${code}.`;
-      } else {
-        appliedCoupon = code;
-        msgEl.className = "text-xs text-lime font-semibold min-h-[16px]";
-        msgEl.textContent = c.label;
-      }
-      renderCart();
-    };
-
     document.getElementById("cart-btn").onclick = openCart;
     document.getElementById("close-cart").onclick = closeCart;
     document.getElementById("drawer-backdrop").onclick = () => {
       closeCart();
       closeCheckout();
       document.getElementById("orders-drawer").classList.add("translate-x-full");
-      document.getElementById("profile-drawer").classList.add("translate-x-full");
     };
     document.getElementById("hero-featured-btn").onclick = () => openQuickView("snk-1");
     document.getElementById("wishlist-nav-btn").onclick = () => {
@@ -2602,7 +2039,6 @@
     };
 
     async function init() {
-      applyUserPrefs();
       document.getElementById("nav-pincode-label").textContent = deliveryPincode === "248001" ? "Dehradun 248001" : `PIN ${deliveryPincode}`;
       initTopAnimations();
       startDealTimer();
@@ -2625,7 +2061,7 @@
           }
         }
       } catch (_) {
-        // Keep the 40 curated seed products seamlessly
+        // Keep the 24 curated seed products seamlessly
       }
     }
 
