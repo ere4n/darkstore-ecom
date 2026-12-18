@@ -1,4 +1,4 @@
-﻿const { MongoClient } = require("mongodb");
+const { MongoClient } = require("mongodb");
 let cachedClient = null;
 async function getClient() {
   if (cachedClient) return cachedClient;
