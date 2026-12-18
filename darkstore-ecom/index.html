@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DARKSTORE — Modern Essentials</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: {
+              dark: '#0A0A0B',
+              surface: '#141416',
+              border: '#242428',
+              accent: '#FFFFFF',
+              muted: '#A1A1AA'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Subtle custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f4f4f5; }
+    ::-webkit-scrollbar-thumb { background: #d4d4d8; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #a1a1aa; }
+  </style>
+</head>
+<body class="bg-zinc-50 text-zinc-900 font-sans antialiased selection:bg-zinc-900 selection:text-white">
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[100] hidden items-center gap-2.5 rounded-2xl bg-zinc-900 px-4 py-3 text-sm font-medium text-white shadow-xl transition-all duration-300">
+    <svg class="h-4 w-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+    <span id="toast-message">Added to cart</span>
+  </div>
+
+  <!-- ==================== 1. STICKY NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 w-full border-b border-zinc-200/80 bg-white/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+      <!-- Brand Logo (Editable Name) -->
+      <a href="#" class="flex items-center gap-2 shrink-0">
+        <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-zinc-900 text-xs font-extrabold tracking-tighter text-white">DS</span>
+        <span class="text-lg font-extrabold tracking-tight text-zinc-900">DARKSTORE</span>
+      </a>
+
+      <!-- Desktop Category Links -->
+      <nav class="hidden md:flex items-center gap-1" id="desktop-nav-links">
+        <button data-cat="All" class="nav-cat-btn rounded-full px-3.5 py-1.5 text-sm font-medium bg-zinc-900 text-white transition">All</button>
+        <button data-cat="Apparel" class="nav-cat-btn rounded-full px-3.5 py-1.5 text-sm font-medium text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 transition">Apparel</button>
+        <button data-cat="Sneakers" class="nav-cat-btn rounded-full px-3.5 py-1.5 text-sm font-medium text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 transition">Sneakers</button>
+        <button data-cat="Tech" class="nav-cat-btn rounded-full px-3.5 py-1.5 text-sm font-medium text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 transition">Tech</button>
+        <button data-cat="Accessories" class="nav-cat-btn rounded-full px-3.5 py-1.5 text-sm font-medium text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 transition">Accessories</button>
+      </nav>
+
+      <!-- Search Bar + Cart Button -->
+      <div class="flex items-center gap-2 sm:gap-3 flex-1 justify-end max-w-xs sm:max-w-sm">
+        <div class="relative w-full">
+          <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+          </svg>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Search products..."
+            class="w-full rounded-full border border-zinc-200 bg-zinc-100/80 py-2 pl-9 pr-3 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:bg-white focus:outline-none transition"
+          />
+        </div>
+
+        <button
+          id="open-cart-btn"
+          aria-label="Open shopping cart"
+          class="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-900 shadow-sm hover:bg-zinc-900 hover:text-white transition"
+        >
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+          </svg>
+          <span id="cart-badge" class="absolute -right-1 -top-1 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-zinc-900 px-1 text-[11px] font-bold text-white ring-2 ring-white">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Category Scroll Bar -->
+    <div class="flex md:hidden items-center gap-1.5 overflow-x-auto border-t border-zinc-100 px-4 py-2 no-scrollbar" id="mobile-nav-links">
+      <button data-cat="All" class="nav-cat-btn shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium bg-zinc-900 text-white transition">All</button>
+      <button data-cat="Apparel" class="nav-cat-btn shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium text-zinc-600 bg-zinc-100 transition">Apparel</button>
+      <button data-cat="Sneakers" class="nav-cat-btn shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium text-zinc-600 bg-zinc-100 transition">Sneakers</button>
+      <button data-cat="Tech" class="nav-cat-btn shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium text-zinc-600 bg-zinc-100 transition">Tech</button>
+      <button data-cat="Accessories" class="nav-cat-btn shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium text-zinc-600 bg-zinc-100 transition">Accessories</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section class="mx-auto max-w-7xl px-4 pt-6 pb-8 sm:px-6 lg:px-8">
+      <div class="relative overflow-hidden rounded-3xl bg-zinc-950 text-white shadow-2xl">
+        <!-- Subtle background glow -->
+        <div class="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-zinc-700/30 blur-3xl"></div>
+        <div class="pointer-events-none absolute -left-24 bottom-0 h-64 w-64 rounded-full bg-emerald-500/10 blur-3xl"></div>
+
+        <div class="relative grid grid-cols-1 items-center gap-8 p-6 sm:p-10 lg:grid-cols-12 lg:p-14">
+          <div class="lg:col-span-7 space-y-5">
+            <span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-xs font-medium tracking-wide text-zinc-200 backdrop-blur">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+              SEASON 04 DROP • LIMITED STOCK
+            </span>
+            <h1 class="text-3xl font-extrabold tracking-tight sm:text-5xl lg:text-[3.4rem] lg:leading-[1.08]">
+              Minimal gear.<br />
+              Built for the everyday.
+            </h1>
+            <p class="max-w-xl text-sm leading-relaxed text-zinc-400 sm:text-base">
+              Curated streetwear, performance sneakers, and clean desktop tech—engineered for durability and effortless daily style.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a href="#catalog" class="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-zinc-950 shadow-sm hover:bg-zinc-200 transition">
+                Shop the Drop
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+              </a>
+              <button onclick="openQuickView(1)" class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10 transition">
+                Featured Piece
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center gap-6 pt-4 text-xs text-zinc-400">
+              <span>✓ Free Shipping over ₹2,999</span>
+              <span>✓ 7-Day Easy Returns</span>
+              <span>✓ Secure UPI / Card Checkout</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="overflow-hidden rounded-2xl border border-white/10 bg-zinc-900 aspect-[4/3] sm:aspect-square lg:aspect-[4/4]">
+              <img
+                src="https://images.unsplash.com/photo-1556906781-9a412961c28c?auto=format&fit=crop&w=900&q=80"
+                onerror="this.src='https://placehold.co/800x800/18181b/ffffff?text=DARKSTORE+DROP'"
+                alt="Featured DARKSTORE Drop"
+                class="h-full w-full object-cover transition duration-700 hover:scale-105"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. FILTERABLE & SORTABLE PRODUCT GRID ==================== -->
+    <section id="catalog" class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <!-- Toolbar -->
+      <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h2 class="text-2xl font-bold tracking-tight text-zinc-900">Featured Catalog</h2>
+          <p id="results-count" class="mt-1 text-sm text-zinc-500">Showing 8 products</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <label for="sort-select" class="text-xs font-medium uppercase tracking-wider text-zinc-500">Sort by</label>
+          <select
+            id="sort-select"
+            class="rounded-full border border-zinc-200 bg-white px-4 py-2 text-sm font-medium text-zinc-900 shadow-sm focus:border-zinc-900 focus:outline-none"
+          >
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating-desc">Top Rated</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Grid Container -->
+      <div id="product-grid" class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <!-- Rendered via JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden rounded-3xl border border-dashed border-zinc-300 bg-white py-16 text-center">
+        <p class="text-lg font-semibold text-zinc-900">No products found</p>
+        <p class="mt-1 text-sm text-zinc-500">Try clearing your search or switching categories.</p>
+        <button onclick="resetFilters()" class="mt-4 rounded-full bg-zinc-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-zinc-800 transition">Reset Filters</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 6. FOOTER ==================== -->
+  <footer class="mt-16 border-t border-zinc-200 bg-white">
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-zinc-900 text-[11px] font-extrabold text-white">DS</span>
+            <span class="text-base font-extrabold tracking-tight text-zinc-900">DARKSTORE</span>
+          </div>
+          <p class="text-sm text-zinc-500 leading-relaxed">
+            Minimalist apparel, sneakers, and daily tech essentials crafted for clean modern living.
+          </p>
+        </div>
+        <div>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-zinc-900">Shop</h3>
+          <ul class="mt-3 space-y-2 text-sm text-zinc-500">
+            <li><button onclick="setCategory('Apparel')" class="hover:text-zinc-900">Apparel</button></li>
+            <li><button onclick="setCategory('Sneakers')" class="hover:text-zinc-900">Sneakers</button></li>
+            <li><button onclick="setCategory('Tech')" class="hover:text-zinc-900">Tech</button></li>
+            <li><button onclick="setCategory('Accessories')" class="hover:text-zinc-900">Accessories</button></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-zinc-900">Support</h3>
+          <ul class="mt-3 space-y-2 text-sm text-zinc-500">
+            <li><a href="#catalog" class="hover:text-zinc-900">Shipping & Delivery</a></li>
+            <li><a href="#catalog" class="hover:text-zinc-900">Returns & Exchanges</a></li>
+            <li><a href="#catalog" class="hover:text-zinc-900">Track Order</a></li>
+            <li><a href="#catalog" class="hover:text-zinc-900">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-zinc-900">Stay Updated</h3>
+          <p class="mt-3 text-sm text-zinc-500">Get notified about upcoming drops.</p>
+          <form id="newsletter-form" class="mt-3 flex gap-2">
+            <input type="email" required placeholder="you@email.com" class="w-full rounded-full border border-zinc-200 bg-zinc-50 px-3.5 py-2 text-sm focus:border-zinc-900 focus:bg-white focus:outline-none" />
+            <button type="submit" class="shrink-0 rounded-full bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-800 transition">Join</button>
+          </form>
+        </div>
+      </div>
+      <div class="mt-10 flex flex-col items-center justify-between gap-4 border-t border-zinc-100 pt-6 text-xs text-zinc-400 sm:flex-row">
+        <p>© 2026 DARKSTORE. All rights reserved.</p>
+        <p>Starter template ready for Netlify / Cloudflare Pages + MongoDB API.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== QUICK VIEW MODAL ==================== -->
+  <div id="quickview-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
+    <div class="relative w-full max-w-2xl overflow-hidden rounded-3xl bg-white shadow-2xl">
+      <button onclick="closeQuickView()" aria-label="Close modal" class="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-zinc-900 shadow hover:bg-zinc-900 hover:text-white transition">
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <div id="quickview-content" class="grid grid-cols-1 sm:grid-cols-2">
+        <!-- Populated via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 4. SLIDE-OVER CART DRAWER ==================== -->
+  <div id="cart-backdrop" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm transition-opacity"></div>
+  <aside id="cart-drawer" class="fixed right-0 top-0 z-50 flex h-full w-full max-w-md translate-x-full flex-col bg-white shadow-2xl transition-transform duration-300 ease-out">
+    <div class="flex items-center justify-between border-b border-zinc-200 px-5 py-4">
+      <div>
+        <h2 class="text-lg font-bold text-zinc-900">Your Cart</h2>
+        <p id="cart-drawer-count" class="text-xs text-zinc-500">0 items</p>
+      </div>
+      <button id="close-cart-btn" aria-label="Close cart" class="flex h-9 w-9 items-center justify-center rounded-full hover:bg-zinc-100 text-zinc-600 transition">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- Cart Items List -->
+    <div id="cart-items-container" class="flex-1 overflow-y-auto px-5 py-4 space-y-4">
+      <!-- Populated via JS -->
+    </div>
+
+    <!-- Cart Summary & CTA -->
+    <div class="border-t border-zinc-200 bg-zinc-50/80 px-5 py-4 space-y-3">
+      <div class="space-y-1.5 text-sm">
+        <div class="flex justify-between text-zinc-600">
+          <span>Subtotal</span>
+          <span id="cart-subtotal" class="font-medium text-zinc-900">₹0</span>
+        </div>
+        <div class="flex justify-between text-zinc-600">
+          <span>Estimated GST (18%)</span>
+          <span id="cart-gst" class="font-medium text-zinc-900">₹0</span>
+        </div>
+        <div class="flex justify-between border-t border-zinc-200 pt-2 text-base font-bold text-zinc-900">
+          <span>Total</span>
+          <span id="cart-total">₹0</span>
+        </div>
+      </div>
+      <button
+        id="proceed-checkout-btn"
+        onclick="openCheckout()"
+        class="w-full rounded-full bg-zinc-900 py-3.5 text-sm font-semibold text-white shadow-sm hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-40 transition"
+      >
+        Proceed to Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== 5. CHECKOUT MODAL ==================== -->
+  <div id="checkout-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/60 p-4 backdrop-blur-sm overflow-y-auto">
+    <div class="relative w-full max-w-lg rounded-3xl bg-white p-6 sm:p-7 shadow-2xl">
+      <button onclick="closeCheckout()" aria-label="Close checkout" class="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full hover:bg-zinc-100 text-zinc-600 transition">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <!-- Checkout Form View -->
+      <div id="checkout-form-view">
+        <h2 class="text-xl font-bold text-zinc-900">Checkout Details</h2>
+        <p class="mt-1 text-sm text-zinc-500">Enter your shipping details to place your order.</p>
+
+        <form id="checkout-form" class="mt-5 space-y-4">
+          <div>
+            <label class="mb-1 block text-xs font-semibold uppercase tracking-wider text-zinc-600">Full Name *</label>
+            <input id="cust-name" type="text" required placeholder="Aarav Sharma" class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 py-2.5 text-sm focus:border-zinc-900 focus:bg-white focus:outline-none" />
+          </div>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label class="mb-1 block text-xs font-semibold uppercase tracking-wider text-zinc-600">Email *</label>
+              <input id="cust-email" type="email" required placeholder="aarav@example.com" class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 py-2.5 text-sm focus:border-zinc-900 focus:bg-white focus:outline-none" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-semibold uppercase tracking-wider text-zinc-600">Phone *</label>
+              <input id="cust-phone" type="tel" required pattern="[0-9+\-\s]{10,15}" placeholder="+91 98765 43210" class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 py-2.5 text-sm focus:border-zinc-900 focus:bg-white focus:outline-none" />
+            </div>
+          </div>
+          <div>
+            <label class="mb-1 block text-xs font-semibold uppercase tracking-wider text-zinc-600">Shipping Address *</label>
+            <textarea id="cust-address" rows="3" required placeholder="House/Flat No, Street, City, State, PIN Code" class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 py-2.5 text-sm focus:border-zinc-900 focus:bg-white focus:outline-none resize-none"></textarea>
+          </div>
+
+          <div class="flex items-center justify-between rounded-2xl bg-zinc-100 px-4 py-3 text-sm">
+            <span class="font-medium text-zinc-600">Payable Total (incl. GST)</span>
+            <span id="checkout-total" class="text-base font-extrabold text-zinc-900">₹0</span>
+          </div>
+
+          <button type="submit" id="place-order-btn" class="w-full rounded-full bg-zinc-900 py-3.5 text-sm font-semibold text-white hover:bg-zinc-800 transition">
+            Place Order
+          </button>
+        </form>
+      </div>
+
+      <!-- Order Confirmation View -->
+      <div id="checkout-success-view" class="hidden py-6 text-center space-y-4">
+        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
+          <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <div>
+          <h3 class="text-xl font-bold text-zinc-900">Order Confirmed!</h3>
+          <p class="mt-1 text-sm text-zinc-500">Thank you, <span id="confirm-name" class="font-semibold text-zinc-900">Customer</span>. Your order has been placed.</p>
+        </div>
+        <div class="mx-auto max-w-xs rounded-2xl border border-zinc-200 bg-zinc-50 p-4 text-left text-xs space-y-1.5">
+          <div class="flex justify-between"><span class="text-zinc-500">Order ID:</span><span id="confirm-id" class="font-mono font-bold text-zinc-900">#DS-0000</span></div>
+          <div class="flex justify-between"><span class="text-zinc-500">Amount:</span><span id="confirm-amount" class="font-bold text-zinc-900">₹0</span></div>
+          <div class="flex justify-between"><span class="text-zinc-500">Status:</span><span class="font-semibold text-emerald-600">Processing</span></div>
+        </div>
+        <button onclick="closeCheckout()" class="rounded-full bg-zinc-900 px-6 py-2.5 text-sm font-semibold text-white hover:bg-zinc-800 transition">
+          Continue Shopping
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION LOGIC ==================== -->
+  <script>
+    /**
+     * 1. PRODUCT CATALOG (8 realistic placeholder products in INR)
+     * Easily replace with a fetch('/api/products') call when MongoDB is wired up.
+     */
+    const PRODUCTS = [
+      {
+        id: 1,
+        name: "Obsidian Heavyweight Hoodie",
+        category: "Apparel",
+        price: 3499,
+        rating: 4.9,
+        reviews: 128,
+        badge: "Bestseller",
+        image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=80",
+        description: "420 GSM French terry cotton oversized hoodie with dropped shoulders and matte tonal embroidery."
+      },
+      {
+        id: 2,
+        name: "Aero Stealth Runner V2",
+        category: "Sneakers",
+        price: 6999,
+        rating: 4.8,
+        reviews: 94,
+        badge: "New Drop",
+        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80",
+        description: "Lightweight engineered knit upper paired with responsive dual-density foam cushioning."
+      },
+      {
+        id: 3,
+        name: "Studio ANC Wireless Headphones",
+        category: "Tech",
+        price: 8999,
+        rating: 4.9,
+        reviews: 215,
+        badge: "Top Rated",
+        image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=80",
+        description: "Active noise cancellation, 40-hour battery life, and spatial sound tuned for crisp clarity."
+      },
+      {
+        id: 4,
+        name: "Minimalist Matte Watch",
+        category: "Accessories",
+        price: 4299,
+        rating: 4.7,
+        reviews: 67,
+        badge: "",
+        image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80",
+        description: "Brushed stainless steel 40mm case, sapphire-coated glass, and quick-release vegan leather strap."
+      },
+      {
+        id: 5,
+        name: "Core Boxy Cargo Jacket",
+        category: "Apparel",
+        price: 4799,
+        rating: 4.6,
+        reviews: 52,
+        badge: "Limited",
+        image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=80",
+        description: "Water-repellent nylon shell jacket with concealed zip pockets and adjustable hem toggles."
+      },
+      {
+        id: 6,
+        name: "Monochrome Low-Top Court",
+        category: "Sneakers",
+        price: 5499,
+        rating: 4.8,
+        reviews: 141,
+        badge: "",
+        image: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=700&q=80",
+        description: "Everyday vulcanized silhouette in full-grain leather with memory-foam insole support."
+      },
+      {
+        id: 7,
+        name: "Mechanical Keycap Desk Set",
+        category: "Tech",
+        price: 3899,
+        rating: 4.9,
+        reviews: 83,
+        badge: "Bestseller",
+        image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=700&q=80",
+        description: "Compact wireless mechanical keyboard with tactile switches and warm white backlighting."
+      },
+      {
+        id: 8,
+        name: "Urban Utility Crossbody Bag",
+        category: "Accessories",
+        price: 2199,
+        rating: 4.7,
+        reviews: 112,
+        badge: "",
+        image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=700&q=80",
+        description: "Cordura weather-resistant sling bag with magnetic buckle and organized tech compartments."
+      }
+    ];
+
+    /**
+     * 2. STATE MANAGEMENT
+     */
+    let activeCategory = "All";
+    let searchQuery = "";
+    let sortBy = "featured";
+    let cart = [];
+
+    try {
+      const saved = localStorage.getItem("darkstore_cart");
+      if (saved) cart = JSON.parse(saved);
+    } catch (e) {
+      cart = [];
+    }
+
+    const formatINR = (amount) => "₹" + Number(amount).toLocaleString("en-IN");
+
+    function saveCart() {
+      try {
+        localStorage.setItem("darkstore_cart", JSON.stringify(cart));
+      } catch (e) {}
+    }
+
+    /**
+     * 3. TOAST NOTIFICATION
+     */
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-message").textContent = msg;
+      toast.classList.remove("hidden");
+      toast.classList.add("flex");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+        toast.classList.remove("flex");
+      }, 2200);
+    }
+
+    /**
+     * 4. RENDER PRODUCTS
+     */
+    function getFilteredProducts() {
+      let list = PRODUCTS.filter((p) => {
+        const matchCat = activeCategory === "All" || p.category === activeCategory;
+        const q = searchQuery.trim().toLowerCase();
+        const matchQuery = !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.description.toLowerCase().includes(q);
+        return matchCat && matchQuery;
+      });
+
+      if (sortBy === "price-asc") list.sort((a, b) => a.price - b.price);
+      else if (sortBy === "price-desc") list.sort((a, b) => b.price - a.price);
+      else if (sortBy === "rating-desc") list.sort((a, b) => b.rating - a.rating);
+
+      return list;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("product-grid");
+      const empty = document.getElementById("empty-state");
+      const countEl = document.getElementById("results-count");
+      const filtered = getFilteredProducts();
+
+      countEl.textContent = `Showing ${filtered.length} product${filtered.length === 1 ? "" : "s"}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+
+      empty.classList.add("hidden");
+      grid.innerHTML = filtered.map((p) => `
+        <article class="group flex flex-col overflow-hidden rounded-3xl border border-zinc-200/80 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+          <div class="relative aspect-[4/4] overflow-hidden bg-zinc-100 cursor-pointer" onclick="openQuickView(${p.id})">
+            <img
+              src="${p.image}"
+              onerror="this.src='https://placehold.co/600x600/e4e4e7/18181b?text=${encodeURIComponent(p.name)}'"
+              alt="${p.name}"
+              class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+            />
+            ${p.badge ? `<span class="absolute left-3 top-3 rounded-full bg-zinc-900/90 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur">${p.badge}</span>` : ""}
+            <button
+              onclick="event.stopPropagation(); openQuickView(${p.id})"
+              class="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-white/95 px-4 py-1.5 text-xs font-semibold text-zinc-900 opacity-0 shadow-md transition group-hover:opacity-100"
+            >
+              Quick View
+            </button>
+          </div>
+          <div class="flex flex-1 flex-col p-4">
+            <div class="flex items-center justify-between text-[11px] font-medium uppercase tracking-wider text-zinc-400">
+              <span>${p.category}</span>
+              <span class="flex items-center gap-1 text-zinc-600">
+                <svg class="h-3.5 w-3.5 fill-amber-400 text-amber-400" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                ${p.rating}
+              </span>
+            </div>
+            <h3 onclick="openQuickView(${p.id})" class="mt-1.5 cursor-pointer text-base font-bold text-zinc-900 line-clamp-1 hover:underline">${p.name}</h3>
+            <p class="mt-1 text-xs text-zinc-500 line-clamp-2">${p.description}</p>
+            <div class="mt-auto flex items-center justify-between pt-4">
+              <span class="text-lg font-extrabold text-zinc-900">${formatINR(p.price)}</span>
+              <button
+                onclick="addToCart(${p.id})"
+                class="rounded-full bg-zinc-900 px-4 py-2 text-xs font-semibold text-white hover:bg-zinc-700 active:scale-95 transition"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    /**
+     * 5. CATEGORY / SEARCH / SORT CONTROLS
+     */
+    function setCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll(".nav-cat-btn").forEach((btn) => {
+        const isActive = btn.dataset.cat === cat;
+        if (isActive) {
+          btn.classList.add("bg-zinc-900", "text-white");
+          btn.classList.remove("text-zinc-600", "bg-zinc-100", "hover:bg-zinc-100");
+        } else {
+          btn.classList.remove("bg-zinc-900", "text-white");
+          btn.classList.add("text-zinc-600");
+        }
+      });
+      renderProducts();
+    }
+
+    function resetFilters() {
+      searchQuery = "";
+      document.getElementById("search-input").value = "";
+      sortBy = "featured";
+      document.getElementById("sort-select").value = "featured";
+      setCategory("All");
+    }
+
+    document.querySelectorAll(".nav-cat-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setCategory(btn.dataset.cat);
+        document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderProducts();
+    });
+
+    document.getElementById("sort-select").addEventListener("change", (e) => {
+      sortBy = e.target.value;
+      renderProducts();
+    });
+
+    /**
+     * 6. QUICK VIEW MODAL
+     */
+    function openQuickView(id) {
+      const p = PRODUCTS.find((item) => item.id === id);
+      if (!p) return;
+      document.getElementById("quickview-content").innerHTML = `
+        <div class="bg-zinc-100 aspect-square sm:aspect-auto">
+          <img
+            src="${p.image}"
+            onerror="this.src='https://placehold.co/600x600/e4e4e7/18181b?text=${encodeURIComponent(p.name)}'"
+            alt="${p.name}"
+            class="h-full w-full object-cover"
+          />
+        </div>
+        <div class="flex flex-col justify-between p-6 sm:p-8">
+          <div class="space-y-3">
+            <span class="inline-block rounded-full bg-zinc-100 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-zinc-600">${p.category}</span>
+            <h3 class="text-2xl font-extrabold text-zinc-900">${p.name}</h3>
+            <div class="flex items-center gap-2 text-xs text-zinc-500">
+              <span class="font-semibold text-amber-500">★ ${p.rating}</span>
+              <span>(${p.reviews} reviews)</span>
+            </div>
+            <p class="text-2xl font-extrabold text-zinc-900 pt-1">${formatINR(p.price)}</p>
+            <p class="text-sm leading-relaxed text-zinc-600">${p.description}</p>
+          </div>
+          <div class="mt-6 space-y-2">
+            <button onclick="addToCart(${p.id}); closeQuickView(); openCart();" class="w-full rounded-full bg-zinc-900 py-3 text-sm font-semibold text-white hover:bg-zinc-800 transition">
+              Add to Cart — ${formatINR(p.price)}
+            </button>
+            <p class="text-center text-[11px] text-zinc-400">Free delivery on orders above ₹2,999</p>
+          </div>
+        </div>
+      `;
+      const modal = document.getElementById("quickview-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeQuickView() {
+      const modal = document.getElementById("quickview-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    document.getElementById("quickview-modal").addEventListener("click", (e) => {
+      if (e.target.id === "quickview-modal") closeQuickView();
+    });
+
+    /**
+     * 7. CART OPERATIONS & DRAWER
+     */
+    function addToCart(id) {
+      const p = PRODUCTS.find((item) => item.id === id);
+      if (!p) return;
+      const existing = cart.find((item) => item.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ id: p.id, name: p.name, price: p.price, image: p.image, category: p.category, qty: 1 });
+      saveCart();
+      renderCart();
+      showToast(`${p.name} added to cart`);
+    }
+
+    function updateQty(id, delta) {
+      const item = cart.find((i) => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter((i) => i.id !== id);
+      saveCart();
+      renderCart();
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter((i) => i.id !== id);
+      saveCart();
+      renderCart();
+    }
+
+    function getCartTotals() {
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const gst = Math.round(subtotal * 0.18);
+      const total = subtotal + gst;
+      const count = cart.reduce((sum, item) => sum + item.qty, 0);
+      return { subtotal, gst, total, count };
+    }
+
+    function renderCart() {
+      const { subtotal, gst, total, count } = getCartTotals();
+      document.getElementById("cart-badge").textContent = count;
+      document.getElementById("cart-drawer-count").textContent = `${count} item${count === 1 ? "" : "s"}`;
+      document.getElementById("cart-subtotal").textContent = formatINR(subtotal);
+      document.getElementById("cart-gst").textContent = formatINR(gst);
+      document.getElementById("cart-total").textContent = formatINR(total);
+      document.getElementById("proceed-checkout-btn").disabled = cart.length === 0;
+
+      const container = document.getElementById("cart-items-container");
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="flex h-full flex-col items-center justify-center text-center py-12">
+            <div class="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-zinc-100 text-zinc-400">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+            </div>
+            <p class="text-sm font-semibold text-zinc-900">Your cart is empty</p>
+            <p class="mt-1 text-xs text-zinc-500">Add something clean from the catalog.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart.map((item) => `
+        <div class="flex gap-3 rounded-2xl border border-zinc-200/80 p-3">
+          <img
+            src="${item.image}"
+            onerror="this.src='https://placehold.co/120x120/e4e4e7/18181b?text=Item'"
+            alt="${item.name}"
+            class="h-20 w-20 shrink-0 rounded-xl object-cover bg-zinc-100"
+          />
+          <div class="flex flex-1 flex-col justify-between">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h4 class="text-sm font-semibold text-zinc-900 line-clamp-1">${item.name}</h4>
+                <p class="text-xs text-zinc-500">${item.category}</p>
+              </div>
+              <button onclick="removeFromCart(${item.id})" class="text-zinc-400 hover:text-red-500 transition" aria-label="Remove item">
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+              </button>
+            </div>
+            <div class="flex items-center justify-between pt-2">
+              <div class="flex items-center rounded-full border border-zinc-200 bg-zinc-50">
+                <button onclick="updateQty(${item.id}, -1)" class="px-2.5 py-1 text-xs font-bold text-zinc-700 hover:text-zinc-900">−</button>
+                <span class="px-2 text-xs font-semibold text-zinc-900">${item.qty}</span>
+                <button onclick="updateQty(${item.id}, 1)" class="px-2.5 py-1 text-xs font-bold text-zinc-700 hover:text-zinc-900">+</button>
+              </div>
+              <span class="text-sm font-bold text-zinc-900">${formatINR(item.price * item.qty)}</span>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openCart() {
+      document.getElementById("cart-backdrop").classList.remove("hidden");
+      document.getElementById("cart-drawer").classList.remove("translate-x-full");
+    }
+
+    function closeCart() {
+      document.getElementById("cart-backdrop").classList.add("hidden");
+      document.getElementById("cart-drawer").classList.add("translate-x-full");
+    }
+
+    document.getElementById("open-cart-btn").addEventListener("click", openCart);
+    document.getElementById("close-cart-btn").addEventListener("click", closeCart);
+    document.getElementById("cart-backdrop").addEventListener("click", closeCart);
+
+    /**
+     * 8. CHECKOUT MODAL & MONGODB / NETLIFY FUNCTION STUB
+     */
+    function openCheckout() {
+      if (cart.length === 0) return;
+      closeCart();
+      const { total } = getCartTotals();
+      document.getElementById("checkout-total").textContent = formatINR(total);
+      document.getElementById("checkout-form-view").classList.remove("hidden");
+      document.getElementById("checkout-success-view").classList.add("hidden");
+      const modal = document.getElementById("checkout-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeCheckout() {
+      const modal = document.getElementById("checkout-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    document.getElementById("checkout-modal").addEventListener("click", (e) => {
+      if (e.target.id === "checkout-modal") closeCheckout();
+    });
+
+    /**
+     * MongoDB / Serverless Endpoint Integration Stub:
+     * Replace the simulated promise below with your Netlify Function or Cloudflare Pages Function:
+     *
+     *   const res = await fetch('/api/orders', {
+     *     method: 'POST',
+     *     headers: { 'Content-Type': 'application/json' },
+     *     body: JSON.stringify(orderPayload)
+     *   });
+     *   if (!res.ok) throw new Error('Failed to save order');
+     *   const savedOrder = await res.json();
+     */
+    async function submitOrderToBackend(orderPayload) {
+      console.log("Order Payload ready for MongoDB /api/orders:", orderPayload);
+      return new Promise((resolve) => {
+        setTimeout(() => {
+          resolve({
+            orderId: "DS-" + Math.floor(100000 + Math.random() * 900000),
+            status: "confirmed"
+          });
+        }, 450);
+      });
+    }
+
+    document.getElementById("checkout-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("place-order-btn");
+      btn.disabled = true;
+      btn.textContent = "Processing...";
+
+      const totals = getCartTotals();
+      const orderPayload = {
+        customer: {
+          name: document.getElementById("cust-name").value.trim(),
+          email: document.getElementById("cust-email").value.trim(),
+          phone: document.getElementById("cust-phone").value.trim(),
+          address: document.getElementById("cust-address").value.trim()
+        },
+        items: cart,
+        pricing: {
+          subtotal: totals.subtotal,
+          gst: totals.gst,
+          total: totals.total
+        },
+        createdAt: new Date().toISOString()
+      };
+
+      try {
+        const result = await submitOrderToBackend(orderPayload);
+
+        document.getElementById("confirm-name").textContent = orderPayload.customer.name;
+        document.getElementById("confirm-id").textContent = "#" + result.orderId;
+        document.getElementById("confirm-amount").textContent = formatINR(totals.total);
+
+        document.getElementById("checkout-form-view").classList.add("hidden");
+        document.getElementById("checkout-success-view").classList.remove("hidden");
+
+        // Clear cart after successful order
+        cart = [];
+        saveCart();
+        renderCart();
+        e.target.reset();
+      } catch (err) {
+        showToast("Something went wrong. Please try again.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Place Order";
+      }
+    });
+
+    // Newsletter handler
+    document.getElementById("newsletter-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      showToast("Subscribed to DARKSTORE drops!");
+      e.target.reset();
+    });
+
+    // Initialize on load
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
